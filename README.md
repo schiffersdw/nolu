@@ -1,26 +1,70 @@
-# Nolu Vet workspace (clickable replica)
+# Nolu Vet workspace — React version
 
-A clickable front-end prototype of a veterinary practice management system, built from screenshots as a capability exercise. The branding (Nolu name, logo, colors) and all clinic, staff, client and patient data are made up.
+The clickable vet clinic prototype, rebuilt as a React app with JSX components, routes and shared state. Branding (Nolu) and all clinic, staff, client and patient data are fictional.
 
 ## Run it
 
-Open `index.html` in any modern browser. Nothing to install, no build step.
+Requires Node.js 20.19+ (or 22.12+).
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # serve the build locally
+```
+
+The build uses relative paths and hash routes (`#/patients`), so `dist/` works from any static host, including GitHub Pages.
 
 ## Stack
 
-- Plain HTML, CSS and JavaScript in a single file (no framework, no dependencies)
-- Manrope font from Google Fonts (falls back to the system font offline)
-- Hash routing (`#home`, `#patients`, `#patient`, `#my-profile`, ...)
-- One in-memory state object `S`; every screen is a function that returns HTML; `render()` redraws after each change
-- Event delegation: buttons use `data-act`, inputs bound to state with `data-b`
-- Inline SVG icons and charts; light and dark mode via CSS `light-dark()`
+- React 19 + JSX, Vite 7
+- React Router 7 (`HashRouter`)
+- Plain CSS (`src/styles.css`) with CSS variables and `light-dark()` dark mode
+- No UI library; inline SVG icons and charts
 
-## Included screens
+## Structure
 
-Home (schedule, latest records, tasks), Add appointment, Patients list with stats/filters/CSV, Patient health card, Add/Edit patient wizard, My profile settings, Clinic profile settings, Booking link, Notifications.
+```
+src/
+  main.jsx               entry: router + store provider
+  App.jsx                layout (top bar, sidebar, main, task rail) and routes
+  store.jsx              in-memory "database", modal, drawer, toast, undo
+  data/seed.js           fictional sample clinic + constants (staff, rooms, services)
+  lib/utils.js           dates, money, ages, lookups, CSV
+  lib/actions.js         shared actions (add record, new appointment, archive…)
+  components/
+    ui.jsx               Icon, Menu (popover), Modal, Tag, Toggle, avatars
+    TopBar.jsx           module nav, notifications, search, account menu
+    Sidebars.jsx         clinic, settings and patient sidebars
+    TasksRail.jsx        tasks by overdue / today / tomorrow / later + task form
+    Overlays.jsx         Assist drawer, toast
+  pages/
+    Home.jsx             greeting, notice, today's schedule, records board
+    Patients.jsx         stats donuts, filters, sortable table, column picker, row menu
+    PatientCard.jsx      health card: alerts, weight chart, notes, tabs, client panel
+    PatientEdit.jsx      two-step client + patient wizard (add and edit)
+    Settings.jsx         my profile, clinic profile, booking link, notifications
+  modals/
+    AppointmentModal.jsx search, quick appointment, services, hours warning, forms
+    ModalHost.jsx        records, change owner, payment/credit, message, CSV, search
+```
 
-Flowboard, Calendar, Whiteboard, Inventory, Counter sale, Reports, Chat, the SOAP editor and most settings pages are placeholders.
+## Routes
+
+| Route | Screen |
+|---|---|
+| `#/` | Home |
+| `#/patients`, `#/new-patients` | Patient list |
+| `#/patient/:id` | Health card |
+| `#/patient/:id/edit`, `#/patient/new` | Wizard |
+| `#/settings/profile`, `#/settings/clinic` | Settings |
+| `#/booking-link`, `#/notifications` | Clinic tools |
+| `#/flowboard`, `#/calendar`, … | Placeholders for modules not built yet |
+
+## State
+
+`store.jsx` keeps one object in React state. Components call `update(draft => { … })`, which clones the state, applies the change and re-renders; `update(fn, true)` keeps a snapshot so the toast can offer Undo. Swapping this store for API calls (e.g. a Laravel backend) is the next step toward a real product.
 
 ## Limits
 
-Data lives in memory only and resets on reload. No backend, users, authentication or persistence.
+No backend, users or persistence: data resets on reload.
