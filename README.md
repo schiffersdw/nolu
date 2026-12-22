@@ -68,3 +68,7 @@ src/
 ## Limits
 
 No backend, users or persistence: data resets on reload.
+
+## Backend (Laravel API)
+
+The `api/` folder holds the Laravel 13 / PHP 8.4 REST API for this app: MySQL schema, Sanctum token login, clinic-separated data, endpoints for every screen, a fictional seed clinic and feature tests. See [`api/README.md`](api/README.md) for setup and the endpoint list. The React app isn't connected to it yet.
