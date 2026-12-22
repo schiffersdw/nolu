@@ -6,6 +6,8 @@ The clickable vet clinic prototype, rebuilt as a React app with JSX components, 
 
 Requires Node.js 20.19+ (or 22.12+).
 
+The app opens on a simulated sign-in page: use `admin` / `admin123`.
+
 ```bash
 npm install
 npm run dev       # http://localhost:5173
@@ -39,6 +41,7 @@ src/
     TasksRail.jsx        tasks by overdue / today / tomorrow / later + task form
     Overlays.jsx         Assist drawer, toast
   pages/
+    Login.jsx            sign-in screen (sample login only; shown until signed in)
     Home.jsx             greeting, notice, today's schedule, records board
     Patients.jsx         stats donuts, filters, sortable table, column picker, row menu
     PatientCard.jsx      health card: alerts, weight chart, notes, tabs, client panel
@@ -67,7 +70,7 @@ src/
 
 ## Limits
 
-No backend, users or persistence: data resets on reload.
+No backend, real users or persistence: data resets on reload.
 
 ## Backend (Laravel API)
 
