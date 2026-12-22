@@ -8,7 +8,7 @@ const NAV = [
 ];
 
 export default function TopBar({ onToggleSide }) {
-  const { db, update, say, setModal, setDrawer } = useStore();
+  const { db, update, say, setModal, setDrawer, signOut } = useStore();
   const { pathname } = useLocation();
   const nav = useNavigate();
   const unread = db.bell.filter((b) => !b.r).length;
@@ -63,7 +63,7 @@ export default function TopBar({ onToggleSide }) {
           <button className="mi" onClick={() => nav('/settings/profile')}><Icon n="user" />My profile</button>
           <button className="mi" onClick={() => nav('/settings/clinic')}><Icon n="gear" />Clinic settings</button>
           <button className="mi" onClick={() => nav('/settings/team')}><Icon n="users" />Team</button>
-          <button className="mi" onClick={() => say('Sign out is disabled in this replica')}><Icon n="x" />Sign out</button>
+          <button className="mi" onClick={() => { nav('/'); signOut(); }}><Icon n="x" />Sign out</button>
         </Menu>
       </div>
     </header>

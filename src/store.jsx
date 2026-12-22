@@ -13,6 +13,7 @@ export function StoreProvider({ children }) {
   const [modal, setModal] = useState(null);
   const [drawer, setDrawer] = useState(false);
   const [toast, setToast] = useState(null);
+  const [signedIn, setSignedIn] = useState(false);
   const undoRef = useRef(null);
   const timer = useRef();
 
@@ -37,9 +38,12 @@ export function StoreProvider({ children }) {
     setToast(null);
   }, []);
 
+  const signIn = useCallback(() => { setToast(null); setSignedIn(true); }, []);
+  const signOut = useCallback(() => { setModal(null); setDrawer(false); setToast(null); setSignedIn(false); }, []);
+
   const value = useMemo(
-    () => ({ db, update, say, undo, toast, modal, setModal, drawer, setDrawer }),
-    [db, update, say, undo, toast, modal, drawer]
+    () => ({ db, update, say, undo, toast, modal, setModal, drawer, setDrawer, signedIn, signIn, signOut }),
+    [db, update, say, undo, toast, modal, drawer, signedIn, signIn, signOut]
   );
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }

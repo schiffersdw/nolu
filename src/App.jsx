@@ -7,6 +7,7 @@ import { ClinicSide, PatientSide, SettingsSide, SETTINGS_PAGES } from './compone
 import { AssistDrawer, Toast } from './components/Overlays.jsx';
 import { Placeholder } from './components/ui.jsx';
 import ModalHost from './modals/ModalHost.jsx';
+import Login from './pages/Login.jsx';
 import Home from './pages/Home.jsx';
 import Patients from './pages/Patients.jsx';
 import PatientCard from './pages/PatientCard.jsx';
@@ -21,7 +22,7 @@ const MODULES = [
 export default function App() {
   const { pathname, search } = useLocation();
   const nav = useNavigate();
-  const { modal, setModal, drawer, setDrawer } = useStore();
+  const { modal, setModal, drawer, setDrawer, signedIn } = useStore();
   const [sideOpen, setSideOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -30,13 +31,16 @@ export default function App() {
 
   useEffect(() => { setMobileOpen(false); window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
+    if (!signedIn) return;
     const onKey = (e) => {
       if (e.key === 'Escape' && (modal || drawer)) { setModal(null); setDrawer(false); }
       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setModal({ t: 'search' }); }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [modal, drawer, setModal, setDrawer]);
+  }, [modal, drawer, setModal, setDrawer, signedIn]);
+
+  if (!signedIn) return <><Login /><Toast /></>;
 
   const toggleSide = () => (window.innerWidth <= 900 ? setMobileOpen((o) => !o) : setSideOpen((o) => !o));
   const side = patientId ? <PatientSide id={patientId} /> : pathname.startsWith('/settings') ? <SettingsSide /> : <ClinicSide />;
