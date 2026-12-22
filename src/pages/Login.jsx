@@ -36,6 +36,7 @@ export default function Login() {
       <header className="top"><span className="brand"><Logo /><b>Nolu</b></span></header>
       <main>
         <form className="card" onSubmit={submit} noValidate>
+          <div className="login-logo"><Logo /></div>
           <div>
             <h1>Sign in</h1>
             <p className="muted">Use your clinic account to continue.</p>

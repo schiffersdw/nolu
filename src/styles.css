@@ -202,6 +202,7 @@ tr.arch td{opacity:.55}
 .login{min-height:100vh;display:flex;flex-direction:column}
 .login main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 16px 72px;text-align:center}
 .login form{width:100%;max-width:400px;padding:28px;display:grid;gap:18px;text-align:left}
+.login-logo{display:grid;place-items:center}.login-logo svg{width:56px;height:56px}
 .login h1{font-size:24px}.login p{margin:0}.login h1+p{margin-top:6px}
 .login input{min-height:44px}.login .rel input{padding-right:48px}.login .btn{min-height:44px;justify-content:center}
 .login .f{margin-bottom:6px}.login-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
